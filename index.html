@@ -852,6 +852,140 @@
     .footer-top { grid-template-columns: 1fr; }
     .card-grid { grid-template-columns: 1fr; }
   }
+  /* ══════════════════════════════════════════════════════════
+     LIGHT MODE THEME
+  ══════════════════════════════════════════════════════════ */
+  [data-theme="light"] {
+    --ink:        #f5f0e6;
+    --ink-soft:   #ede7d9;
+    --parchment:  #1a1710;
+    --cream:      #221f17;
+    --gold:       #9a6e1a;
+    --gold-lt:    #b8872a;
+    --gold-dim:   #c49a3a;
+    --rule:       rgba(154,110,26,0.30);
+    --text-muted: #6b5c3a;
+    --card-bg:    #ede5d4;
+    --card-border:rgba(154,110,26,0.22);
+  }
+
+  /* Nav background for light mode */
+  [data-theme="light"] nav {
+    background: rgba(245,240,230,0.94);
+    border-bottom-color: var(--rule);
+  }
+
+  /* Ticker */
+  [data-theme="light"] .ticker-bar {
+    background: rgba(154,110,26,0.10);
+  }
+  [data-theme="light"] .ticker-bar::before {
+    background: linear-gradient(to right, var(--ink), transparent);
+  }
+  [data-theme="light"] .ticker-bar::after {
+    background: linear-gradient(to left, var(--ink), transparent);
+  }
+
+  /* Footer */
+  [data-theme="light"] footer {
+    background: #e8e0cc;
+  }
+
+  /* Hero glow */
+  [data-theme="light"] .hero::after {
+    background: radial-gradient(circle, rgba(154,110,26,0.09) 0%, transparent 70%);
+  }
+
+  /* SS partner card elevated bg */
+  [data-theme="light"] .brand-card.ss-partner {
+    background: linear-gradient(150deg, #e8dfc8, #f0e9d8);
+    border-color: rgba(154,110,26,0.40);
+  }
+
+  /* Manifesto ₿ watermark */
+  [data-theme="light"] .manifesto::before {
+    color: rgba(154,110,26,0.06);
+  }
+
+  /* Sort select */
+  [data-theme="light"] .sort-control {
+    color: var(--parchment);
+    border-color: var(--rule);
+  }
+
+  /* Copy button */
+  [data-theme="light"] .copy-btn:hover {
+    background: rgba(154,110,26,0.12);
+  }
+
+  /* Featured card */
+  [data-theme="light"] .brand-card.featured {
+    background: linear-gradient(145deg, #e6dcc8, #f0e9d8);
+  }
+
+  /* card-desc subtle tone */
+  [data-theme="light"] .card-desc {
+    color: rgba(26,23,16,0.65);
+  }
+
+  /* Affiliate block */
+  [data-theme="light"] .card-affiliate {
+    background: rgba(154,110,26,0.06);
+  }
+
+  /* Filter section */
+  [data-theme="light"] .filter-section {
+    background: var(--ink-soft);
+  }
+
+  /* Form field */
+  [data-theme="light"] .form-field {
+    background: rgba(26,23,16,0.05);
+    color: var(--parchment);
+  }
+  [data-theme="light"] .form-field::placeholder {
+    color: var(--text-muted);
+  }
+
+  /* ── THEME TOGGLE BUTTON ──────────────────────────────── */
+  .theme-toggle {
+    width: 36px; height: 36px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    transition: border-color .2s, background .2s, color .2s;
+    flex-shrink: 0;
+    margin-right: 12px;
+    padding: 0;
+  }
+  .theme-toggle:hover {
+    border-color: var(--gold);
+    background: rgba(184,146,42,0.08);
+    color: var(--gold-lt);
+  }
+  .theme-toggle svg {
+    width: 15px; height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity .2s;
+  }
+  /* Sun icon — shown in dark mode */
+  .icon-sun  { display: block; }
+  .icon-moon { display: none; }
+  [data-theme="light"] .icon-sun  { display: none; }
+  [data-theme="light"] .icon-moon { display: block; }
+
+  /* Smooth theme transition */
+  body, nav, .ticker-bar, .filter-section, footer,
+  .brand-card, .cat-card, .manifesto, .submit-band {
+    transition: background-color .3s ease, border-color .3s ease, color .3s ease;
+  }
+
 </style>
 </head>
 <body>
@@ -887,7 +1021,27 @@
     <li><a href="#about">About</a></li>
     <li><a href="#submit">Submit a Brand</a></li>
   </ul>
-  <a href="#submit" class="nav-cta">List Your Brand</a>
+  <div style="display:flex;align-items:center;gap:0;">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+      <!-- Sun (shown in dark mode) -->
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <!-- Moon (shown in light mode) -->
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    <a href="#submit" class="nav-cta">List Your Brand</a>
+  </div>
 </nav>
 
 <!-- ── HERO ────────────────────────────────────────────── -->
@@ -1468,6 +1622,26 @@
 </footer>
 
 <script>
+  // ── THEME TOGGLE ───────────────────────────────────────
+  (function() {
+    const html = document.documentElement;
+    const btn  = document.getElementById('themeToggle');
+    // Restore saved preference (default: dark)
+    const saved = localStorage.getItem('bld-theme');
+    if (saved === 'light') html.setAttribute('data-theme', 'light');
+
+    btn.addEventListener('click', function() {
+      const isLight = html.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('bld-theme', 'dark');
+      } else {
+        html.setAttribute('data-theme', 'light');
+        localStorage.setItem('bld-theme', 'light');
+      }
+    });
+  })();
+
   // ── COPY CODE ─────────────────────────────────────────
   function copyCode(e, id, btn) {
     e.preventDefault(); e.stopPropagation();
